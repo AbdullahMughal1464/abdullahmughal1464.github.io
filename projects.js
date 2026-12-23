@@ -1,7 +1,7 @@
 // Duplicate a row and change its fields to add a game. Array order sets level order.
 // Use relative image paths, full video and game URLs, or a GitHub repository name.
 const projects = [
- {title:"Car Mechanic & Dealership Simulator", tech:"Unreal Engine 5.7 · C++", image:"mechanic.png", description:"A simulation of car repair and dealership management.", video:"mechanic.mp4", link:""},
+ {title:"Car Mechanic & Dealership Simulator", tech:"Unreal Engine 5.7 · C++", image:"drive.png", description:"A simulation of car repair and dealership management.", video:"mechanic.mp4", link:""},
  {title:"Car Wash Empire", tech:"Unity · Browser", image:"wash.svg", description:"Run a car wash from a first-person perspective in this browser business simulator.", video:"", link:""},
  {title:"Trust No Floor", tech:"Unity · 2D platformer", image:"floor.png", description:"A trick platformer where even the floor can catch you off guard. Designed for web, Windows and Android.", video:"floor.mp4", link:""},
  {title:"Morph Rush", tech:"Unity · 3D racing", image:"morph.png", description:"Switch vehicle forms as the terrain changes to keep your speed and outrun AI rivals.", video:"morph.mp4", link:""},
@@ -11,4 +11,5 @@ const projects = [
  {title:"Badminton", tech:"GitHub", repo:"Badminton", description:"Project files pending on the public main branch.", image:"", video:""},
  {title:"Table Tennis", tech:"GitHub", repo:"Table_Tennis", description:"Project files pending on the public main branch.", image:"", video:""},
 ];
+
 
