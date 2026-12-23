@@ -12,7 +12,7 @@ header{position:sticky;top:0;z-index:5;backdrop-filter:blur(22px);background:col
 .brand{font-weight:900;letter-spacing:-1px;font-size:23px;gap:8px}
 svg,em,small,.inline,#contact span,nav .active,a:hover{color:var(--mint);font-style:normal}
 nav{gap:32px;font-size:15px;font-weight:600;color:var(--dim)}
-nav a{position:relative;padding:10px 0}
+nav a{min-height:44px;position:relative;padding:10px 0}
 nav a:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--mint);transform:scaleX(0);transition:.35s}
 nav a.active:after,nav a:hover:after{transform:scaleX(1)}
 .icon{border:1px solid var(--line);width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;font:22px Arial;background:var(--panel)}
@@ -53,7 +53,7 @@ img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .
 .controls{padding:16px 5px 5px}
 .controls strong{margin-right:auto;font-size:19px;line-height:1.22}
 #ticks{gap:6px;margin:0 6px}
-#ticks button{flex:1;height:20px;display:grid;align-items:center}
+#ticks button{flex:1;height:32px;display:grid;align-items:center}
 #ticks button:before{content:"";height:3px;border-radius:5px;background:var(--line)}
 #ticks button[aria-pressed=true]:before{background:var(--mint)}
 h2{font-size:clamp(42px,5vw,68px);margin:12px 0 36px}
@@ -89,18 +89,19 @@ video,#media img{display:block;width:100%;max-height:53dvh;object-fit:contain;ba
 .copy{padding:28px}.copy h3{margin-top:10px}
 .bio,.rise,.swap,dialog[open],#prefs:popover-open{animation:rise .6s ease backwards}
 .deck{animation:rise .75s .12s backwards}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes fadeMenu{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @keyframes grid{to{background-position:48px 48px}}
 @keyframes pulse{50%{box-shadow:0 0 0 8px var(--wash)}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(max-width:980px){#games,#repos{grid-template-columns:1fr 1fr}.actions{gap:16px;font-size:15px}.cta{padding:13px 16px}nav{gap:17px}.controls strong{font-size:16px}}
 @media(max-width:780px){
-.bar{height:64px}#menu{display:grid}nav{display:none;position:absolute;top:64px;left:0;right:0;padding:18px 5%;background:var(--panel);box-shadow:0 18px 24px var(--shadow)}nav.open{display:grid;gap:0;animation:rise .3s}
+.bar{height:64px}#menu{display:grid}nav{display:none;position:absolute;top:64px;left:0;right:0;padding:18px 5%;background:var(--panel);box-shadow:0 18px 24px var(--shadow)}nav.open{display:grid;gap:0;animation:fadeMenu .18s ease}
 section{padding:56px 0}#home{display:block;padding:54px 0}h1{font-size:clamp(51px,13vw,78px)}.deck{margin:26px auto 0;width:97%}.actions{margin:22px 0}
 .row{display:block}.filters{margin:-8px 0 24px}.split,article{display:block}#example{margin-top:20px;padding:22px}article h3{margin-top:10px}
 }
-@media(max-width:580px){#games,#repos{grid-template-columns:1fr}.hardware{padding:0 8px 4px}.hud small,#counter{font-size:10px}.controls{gap:7px}.controls .icon{width:36px;height:36px}.filters button{font-size:13px;padding:8px 11px}.actions{font-size:14px;gap:12px}.copy{padding:22px}.play{width:48px;height:48px}}
-.quiet,.quiet *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:580px){#games,#repos{grid-template-columns:1fr}.hardware{padding:0 8px 4px}.hud small,#counter{font-size:10px}.controls{gap:7px}.controls .icon{width:44px;height:44px}.filters button{font-size:13px;padding:8px 11px}.actions{font-size:14px;gap:12px}.copy{padding:22px}.play{width:48px;height:48px}}
+.quiet,.quiet *,.quiet *::before,.quiet *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .quiet .hardware,.quiet .card:hover,.quiet .gear:hover,.quiet .cta:hover,.quiet .play,.quiet .card:hover img{transform:none!important}#screen img{pointer-events:none}#screen .play{pointer-events:none}
 .contactLinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}.contactLinks a{padding:13px 18px;border-radius:12px;overflow-wrap:anywhere}.contactLinks .plain{border:1px solid var(--line);background:var(--panel)}.contactLinks .plain:hover{border-color:var(--mint);transform:translateY(-3px)}@media(max-width:580px){.contactLinks{display:grid;grid-template-columns:100%;font-size:16px}}
+
