@@ -35,7 +35,7 @@ function showGame(g){
     const video=make("video");video.src=g.video;video.controls=true;video.playsInline=true;video.poster=g.image;video.preload="none";
     $("#media").append(video);
   }else if(g.image)$("#media").append(cover(g,false));
-  $("#title").textContent=g.title;$("#spec").textContent=g.tech;$("#description").textContent=g.description;
+  $("#title").textContent=g.title;$("#spec").textContent="Personal project · "+g.tech;$("#description").textContent=g.description;
   $("#links").replaceChildren();
   if(g.link||g.repo){
     const link=make("a",g.repo?"Repository ↗":"Open game ↗","cta");
@@ -76,7 +76,7 @@ projects.forEach((g,i)=>{
     box.append(make("span",g.video?"▶":"↗","play"));b.append(box);
   }
   b.append(make("small","LVL "+number(i+1)+"   /   "+g.tech),make("strong",g.title+(g.repo?" ↗":"")));
-  b.onclick=()=>showGame(g);b.dataset.engine=g.tech;
+  b.append(make("span","Personal project","personal")); b.onclick=()=>showGame(g);b.dataset.engine=g.tech;
   $(g.repo?"#repos":"#games").append(b);
 });
 const filters=all(".filters button");
@@ -119,3 +119,11 @@ deck.onpointermove=e=>{
 };
 deck.onpointerleave=()=>deck.removeAttribute("style");
 
+
+const studio=studioProject;
+$("#studio small").textContent="Studio project · "+studio.studio;
+$("#studio h3").textContent=studio.title;
+$("#studio strong").textContent=studio.role+" · "+studio.platform;
+$("#studio p").textContent=studio.description;
+$("#studio a").href=studio.link;
+$("#credit").textContent=studio.title;

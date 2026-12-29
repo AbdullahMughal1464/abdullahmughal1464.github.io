@@ -13,3 +13,11 @@ const projects = [
 ];
 
 
+const studioProject = {
+  title: "CricketX",
+  studio: "XREV Studio",
+  role: "Junior Game Developer",
+  platform: "Meta Quest",
+  description: "I worked on CricketX at XREV Studio. Players step into a virtual cricket ground to practice batting against different deliveries.",
+  link: "https://cricketx.net/"
+};

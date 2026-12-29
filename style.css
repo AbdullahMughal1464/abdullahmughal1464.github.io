@@ -105,3 +105,16 @@ section{padding:56px 0}#home{display:block;padding:54px 0}h1{font-size:clamp(51p
 .quiet .hardware,.quiet .card:hover,.quiet .gear:hover,.quiet .cta:hover,.quiet .play,.quiet .card:hover img{transform:none!important}#screen img{pointer-events:none}#screen .play{pointer-events:none}
 .contactLinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}.contactLinks a{padding:13px 18px;border-radius:12px;overflow-wrap:anywhere}.contactLinks .plain{border:1px solid var(--line);background:var(--panel)}.contactLinks .plain:hover{border-color:var(--mint);transform:translateY(-3px)}@media(max-width:580px){.contactLinks{display:grid;grid-template-columns:100%;font-size:16px}}
 
+#studio{display:grid;grid-template-columns:38% 1fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:0;overflow:hidden;scroll-margin-top:16px;margin-bottom:48px}
+#studio:before{display:none}
+.pitch{display:grid;place-items:center;background:repeating-linear-gradient(115deg,#ffffff06 0 30px,transparent 30px 60px),linear-gradient(135deg,#136857,#092632);overflow:hidden}
+.pitch svg{width:100%;transition:transform .6s}
+#studio:hover svg{transform:scale(1.04)}
+.studioCopy{padding:clamp(22px,3vw,42px)}
+#studio h3{font-size:42px;margin:10px 0}
+#studio strong{color:var(--ink)}
+#studio a:hover,#credit:hover{text-decoration:underline}
+#projects .row{margin-bottom:24px}
+.personal{display:block;margin:9px 18px 0;font-size:14px;color:var(--dim)}
+@media(max-width:780px){#studio{grid-template-columns:1fr}.pitch svg{max-height:210px}.row h3{margin-bottom:24px}}
+@media(max-width:390px){.hud small{letter-spacing:.4px}}
