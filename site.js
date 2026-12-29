@@ -35,10 +35,10 @@ function showGame(g){
     const video=make("video");video.src=g.video;video.controls=true;video.playsInline=true;video.poster=g.image;video.preload="none";
     $("#media").append(video);
   }else if(g.image)$("#media").append(cover(g,false));
-  $("#title").textContent=g.title;$("#spec").textContent="Personal project · "+g.tech;$("#description").textContent=g.description;
+  $("#title").textContent=g.title;$("#spec").textContent=g.studio?"Studio project · "+g.studio+" · "+g.role+" · "+g.platform:"Personal project · "+g.tech;$("#description").textContent=g.description;
   $("#links").replaceChildren();
   if(g.link||g.repo){
-    const link=make("a",g.repo?"Repository ↗":"Open game ↗","cta");
+    const link=make("a",g.repo?"Repository ↗":g.studio?"Official website ↗":"Open game ↗","cta");
     link.href=g.link||"https://github.com/AbdullahMughal1464/"+g.repo;$("#links").append(link);
   }
   dialog.showModal();
@@ -46,7 +46,7 @@ function showGame(g){
 }
 dialog.onclose=()=>$("#media").replaceChildren();
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
-const games=projects.filter(g=>!g.repo), featured=games.filter(g=>g.image);
+const games=projects.filter(g=>!g.repo), featured=[studioProject,...games.filter(g=>g.image)];
 let current=0;
 function feature(index){
   current=(index+featured.length)%featured.length;
@@ -55,7 +55,9 @@ function feature(index){
   screen.setAttribute("aria-label",(g.video?"Watch ":"View ")+g.title);
   screen.onclick=e=>{if(!e.detail||!swiped)showGame(g)};
   $("#counter").textContent=number(current+1)+" / "+number(featured.length);
+  $(".hud small").textContent=g.studio?"◆ Studio project":"▶ Personal project";
   $("#caption").textContent=g.title;
+  if(g.studio)$("#caption").append(make("span",g.role+" · "+g.studio,"studioRole"));
   select(all("#ticks button"),current);
 }
 featured.forEach((g,i)=>{
@@ -127,3 +129,4 @@ $("#studio strong").textContent=studio.role+" · "+studio.platform;
 $("#studio p").textContent=studio.description;
 $("#studio a").href=studio.link;
 $("#credit").textContent=studio.title;
+
