@@ -13,12 +13,15 @@ const projects = [
 ];
 
 
-const studioProject = {
-  title: "CricketX", image: "cricketx.webp",
-  studio: "XREV Studio",
-  role: "Junior Game Developer",
-  platform: "Meta Quest",
-  description: "I worked on CricketX at XREV Studio. Players step into a virtual cricket ground to practice batting against different deliveries.",
-  link: "https://cricketx.net/"
-};
-
+const studioProjects = [
+  {
+    title:"CricketX", image:"cricketx.png", studio:"XREV Studio", role:"Junior Game Developer", platform:"Meta Quest",
+    description:"I rebuilt and extended the in-match commentary engine, designed the tutorial for new players and fixed bugs throughout production.",
+    link:"https://cricketx.net/"
+  },
+  {
+    title:"BaseballX", image:"baseballx.png", studio:"XREV Studio", role:"Junior Game Developer",
+    description:"I developed the tutorial and commentary systems and used repeated playtests to fine-tune how the game responds to player input.",
+    link:"https://xrevstudio.com/baseballx"
+  }
+];

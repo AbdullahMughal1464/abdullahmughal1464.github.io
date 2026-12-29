@@ -119,3 +119,17 @@ section{padding:56px 0}#home{display:block;padding:54px 0}h1{font-size:clamp(51p
 @media(max-width:780px){#studio{grid-template-columns:1fr}.pitch svg{max-height:210px}.row h3{margin-bottom:24px}}
 @media(max-width:390px){.hud small{letter-spacing:.4px}}
 .studioRole{display:block;font-size:14px;font-weight:500;line-height:1.45;color:var(--dim);margin-top:4px;text-wrap:balance}
+#studio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;background:none;border:0;overflow:visible}
+#studio .studioCard{display:flex;flex-direction:column;padding:0;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:18px}
+.studioCard::before{display:none}
+.studioCover{width:100%;aspect-ratio:2.2;position:relative;overflow:hidden;background:#0a1018}
+.studioCover img{position:absolute;inset:0}
+.studioCover:hover img{transform:scale(1.03)}
+#studio .studioCopy{display:flex;flex-direction:column;align-items:start;flex:1;padding:24px}
+#studio .studioCopy a{margin-top:auto}
+#studio .studioCopy h3{font-size:34px}
+#baseballx img,#screen img[src="baseballx.png"],.studioMedia img[src="baseballx.png"]{object-fit:contain;clip-path:inset(2% 1.2% round 4px)}
+#baseballx .studioCover{background:linear-gradient(120deg,#083657,#0b1128)}
+#screen:has(img[src="baseballx.png"]){background:linear-gradient(140deg,#10365e,#101429)}
+#screen:has(img[src="baseballx.png"]) .play,#screen:has(img[src="cricketx.png"]) .play{position:absolute;bottom:10px;right:10px;height:38px;width:38px}
+@media(max-width:780px){#studio{grid-template-columns:1fr}}

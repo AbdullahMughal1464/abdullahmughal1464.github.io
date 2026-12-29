@@ -30,12 +30,12 @@ function cover(game,lazy=true){
   const img=make("img");img.alt="";if(lazy)img.loading="lazy";img.src=game.image;return img;
 }
 function showGame(g){
-  $("#media").replaceChildren();
+  $("#media").classList.toggle("studioMedia",!!g.studio);$("#media").replaceChildren();
   if(g.video){
     const video=make("video");video.src=g.video;video.controls=true;video.playsInline=true;video.poster=g.image;video.preload="none";
     $("#media").append(video);
   }else if(g.image)$("#media").append(cover(g,false));
-  $("#title").textContent=g.title;$("#spec").textContent=g.studio?"Studio project · "+g.studio+" · "+g.role+" · "+g.platform:"Personal project · "+g.tech;$("#description").textContent=g.description;
+  $("#title").textContent=g.title;$("#spec").textContent=g.studio?"Studio project · "+g.studio+" · "+g.role+(g.platform?" · "+g.platform:""):"Personal project · "+g.tech;$("#description").textContent=g.description;
   $("#links").replaceChildren();
   if(g.link||g.repo){
     const link=make("a",g.repo?"Repository ↗":g.studio?"Official website ↗":"Open game ↗","cta");
@@ -46,7 +46,7 @@ function showGame(g){
 }
 dialog.onclose=()=>$("#media").replaceChildren();
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
-const games=projects.filter(g=>!g.repo), featured=[studioProject,...games.filter(g=>g.image)];
+const games=projects.filter(g=>!g.repo), featured=[...studioProjects,...games.filter(g=>g.image)];
 let current=0;
 function feature(index){
   current=(index+featured.length)%featured.length;
@@ -122,11 +122,17 @@ deck.onpointermove=e=>{
 deck.onpointerleave=()=>deck.removeAttribute("style");
 
 
-const studio=studioProject;
-$("#studio small").textContent="Studio project · "+studio.studio;
-$("#studio h3").textContent=studio.title;
-$("#studio strong").textContent=studio.role+" · "+studio.platform;
-$("#studio p").textContent=studio.description;
-$("#studio a").href=studio.link;
-$("#credit").textContent=studio.title;
-
+studioProjects.forEach((game,i)=>{
+  const article=make("article","","studioCard");
+  article.id=game.title.toLowerCase();
+  const art=make("button","","studioCover");
+  art.setAttribute("aria-label","View "+game.title);
+  art.append(cover(game));art.onclick=()=>showGame(game);
+  const copy=make("div","","studioCopy");
+  const website=make("a","Official website ↗","inline");website.href=game.link;
+  copy.append(make("small","Studio project · "+game.studio),make("h3",game.title),make("strong",game.role+(game.platform?" · "+game.platform:"")),make("p",game.description),website);
+  article.append(art,copy);$("#studio").append(article);
+  const credit=make("a",game.title,"inline");credit.href="#"+article.id;
+  if(i)$("#credit").append(" · ");
+  $("#credit").append(credit);
+});
